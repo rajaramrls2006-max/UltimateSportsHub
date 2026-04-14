@@ -1,0 +1,422 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        <title>Ultimate Sports Hub</title>
+        
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Teko:wght@400;600&display=swap');
+        
+        :root {
+            --gold: #FFD700;
+            --red: #FF1E1E;
+            --white: #FFFFFF;
+        }
+        /* Custom Properties */
+        :root {
+            --primary-color: #FF1E1E;  /* Changed from black to red */
+            --secondary-color: #FFD700;
+            --text-color: #FFFFFF;
+            --transition: all 0.3s ease;
+        }
+
+        /* Sport Card Styles */
+        .sport-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .sport-card {
+            background: rgba(255, 30, 30, 0.1);  /* Red with transparency */
+            border-radius: 15px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+
+        .sport-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .sport-info {
+            padding: 1.5rem;
+        }
+
+        .sport-info h3 {
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sport-info p {
+            color: var(--white);
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        /* Slider Styles */
+        .sports-slider {
+            width: 100%;
+            padding: 2rem 0;
+        }
+
+        .swiper-slide img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--gold);
+        }
+
+        .swiper-pagination-bullet-active {
+            background: var(--gold);
+        }
+
+        /* Navigation Bar - Changed to Red */
+        .navbar {
+            background: rgba(255, 30, 30, 0.9) !important;  /* Red with transparency */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Teko', sans-serif;
+            background: linear-gradient(45deg, #1a1a1a, #2a2a2a);
+            color: var(--white);
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            background: url('https://source.unsplash.com/1600x900/?sports') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .hero-content {
+            position: relative;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--gold);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* Sports Grid */
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .sport-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Slider */
+        .swiper {
+            width: 100%;
+            padding: 3rem 0;
+        }
+
+        .swiper-slide {
+            width: 300px;
+            height: 400px;
+            background: var(--red);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* IPL Section */
+        .ipl-section {
+            padding: 2rem;
+            background: linear-gradient(to right, var(--red), #800000);
+        }
+
+        .team-dropdown {
+            width: 200px;
+            padding: 0.5rem;
+            margin: 1rem 0;
+            background: var(--white);
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* Live Scores */
+        .live-scores {
+            background: rgba(0,0,0,0.8);
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .score-card {
+            background: var(--red);
+            padding: 1rem;
+            border-radius: 10px;
+            min-width: 250px;
+        }
+
+        /* Gallery */
+        .gallery {
+            columns: 4 250px;
+            padding: 2rem;
+            gap: 1.5rem;
+        }
+
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-links">
+                
+                    
+                    <a href="#home">Home</a>
+                    <a href="#sports">Sports</a>
+                    <a href="#scores">Live Scores</a>
+                    
+            
+            
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div style="display: flex; flex-direction: column; align-items: center;">
+
+                </video>
+                <h1>Ultimate Sports Hub</h1>
+                
+                    <img src="https://i.ibb.co/rcHFyDv/download.jpg" alt="download" </a>"
+                    
+                    <p style="font-size: 24px;">Your one-stop destination for all sports</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="sports" class="sports-grid">
+        <div class="sport-card">
+            <a href="https://www.icc-cricket.com" target="_blank">
+                <h2 style="color: white; transition: color 0.3s;">Cricket</h2>
+                <p style="color: white; transition: color 0.3s;">Latest cricket updates and scores</p>
+            </a>
+        </div>
+        <div class="sport-card">
+            <a href="https://www.fifa.com" target="_blank">
+                <h2 style="color: white; transition: color 0.3s;">Football</h2>
+                <p style="color: white; transition: color 0.3s;">Football matches and highlights</p>
+            </a>
+        </div>
+        <div class="sport-card">
+            <a href="https://www.prokabaddi.com" target="_blank">
+                <h2 style="color: white; transition: color 0.3s;">Kabaddi</h2>
+                <p style="color: white; transition: color 0.3s;">Pro Kabaddi League updates</p>
+            </a>
+        </div>
+        <div class="sport-card">
+            <a href="https://www.badmintonindia.org" target="_blank">
+                <h2 style="color: white; transition: color 0.3s;">Badminton</h2>
+                <p style="color: white; transition: color 0.3s;">BWF tour and rankings</p>
+            </a>
+        </div>
+        <div class="sport-card">
+            <a href="https://www.nba.com" target="_blank">
+                <h2 style="color: white; transition: color 0.3s;">Basketball</h2>
+                <p style="color: white; transition: color 0.3s;">NBA and basketball coverage</p>
+            </a>
+        </div>
+        
+    </section>
+
+    
+
+    <section id="scores" class="live-scores">
+        <h2>Live Scores</h2>
+        <div class="score-board" id="scoreBoard">
+            <!-- Scores will be updated via JavaScript -->
+        </div>
+    </section>
+
+    <div class="swiper">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><a href="https://imgbb.com/"><img src="https://i.ibb.co/09dxRvR/badminton.jpg" alt="badminton" border="0"></a></div>
+            <div class="swiper-slide"><a href="https://imgbb.com/"><img src="https://i.ibb.co/hs3z333/icc.jpg" alt="icc" border="0"></a></div>
+            <div class="swiper-slide"><a href="https://imgbb.com/"><img src="https://i.ibb.co/rM3KzF7/fifa.jpg" alt="fifa" border="0"></a></div>
+            <div class="swiper-slide"><a href="https://imgbb.com/"><img src="https://i.ibb.co/Gty5PHs/nba.png" alt="nba" border="0"></a></div>
+            <div class="swiper-slide"> <a href="https://ibb.co/HVM5JDg"><img src="https://i.ibb.co/JKbDhRk/Screenshot-2024-12-05-122149.png" alt="Screenshot-2024-12-05-122149" border="0"></a></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+
+   
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.js"></script>
+    <script>
+        // Initialize Swiper
+        const swiper = new Swiper('.swiper', {
+            effect: 'coverflow',
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true,
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+            },
+        });
+
+        // Simulated live score updates
+        function updateScores() {
+            const scores = [
+                { teams: "IND vs AUS", score: "325/4 (45.2)" },
+                { teams: "Man U vs Chelsea", score: "2 - 1" },
+                { teams: "India vs Malaysia (Badminton)", score: "21-18, 19-21, 21-16" },
+                { teams: "Telugu Titans vs UP Yodhas (Kabaddi)", score: "33-28" },
+                { teams: "Lakers vs Warriors (Basketball)", score: "108-102" }
+            ];
+
+            const scoreBoard = document.getElementById('scoreBoard');
+            scoreBoard.innerHTML = scores.map(score => `
+                <div class="score-card">
+                    <h3>${score.teams}</h3>
+                    <p>${score.score}</p>
+                    <a href="https://www.flashscore.in" target="_blank">View more scores on FlashScore</a>
+                </div>
+            `).join('');
+        }
+        // Create footer with contact information and display horizontally
+        const footer = document.createElement('footer');
+        footer.innerHTML = `
+            <div class="contact-info" style="display: flex; justify-content: space-around; flex-wrap: wrap; font-family: 'Times New Roman', Times, serif;">
+                <div class="contact-card" style="flex: 1; min-width: 250px; text-align: center; padding: 10px;">
+                    <h4>Boda Dhanesh</h4>
+                    <p>Sports Director</p>
+                    <p>Email: bodadhanesh12@gmail.com</p>
+                    <p>Phone: +91 9398469736</p>
+                </div>
+                <div class="contact-card" style="flex: 1; min-width: 250px; text-align: center; padding: 10px;">
+                    <h4>Maremalla Rajaram</h4>
+                    <p>Marketing Manager</p>
+                    <p>Email: rajaramrls2006@gmail.com.com</p>
+                    <p>Phone: +91 7981137616</p>
+                </div>
+                <div class="contact-card" style="flex: 1; min-width: 250px; text-align: center; padding: 10px;">
+                    <h4>Yenduru Naga Satwik Sai Ganesh</h4>
+                    <p>Technical Support</p>
+                    <p>Email: sathyayenduru@gmail.com</p>
+                    <p>Phone: +91 9977991626</p>
+                </div>
+                <div class="contact-card" style="flex: 1; min-width: 250px; text-align: center; padding: 10px;">
+                    <h4>Aryan Singh</h4>
+                    <p>Customer Relations</p>
+                    <p>Email: aryansingh@gmail.com</p>
+                    <p>Phone: +91 9023353948</p>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(footer);
+
+        setInterval(updateScores, 5000);
+        updateScores();
+    </script>
+</body>
+</html>
